@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in o7 Debrief: release history</title>
+<meta name="description" content="o7 Debrief's release history: crashed runs kept out of the next debrief, outfitting and shipyard trade priced, a history report in pages, Linux as a Flatpak, a session log in plain English and the true credit change.">
+<link rel="icon" href="assets/o7Debrief.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="o7 Debrief">
+<meta property="og:title" content="What's new in o7 Debrief: release history">
+<meta property="og:description" content="Crashed runs kept out of the next debrief, outfitting and shipyard trade priced, a history report in pages, Linux as a Flatpak and a session log in plain English.">
+<meta property="og:url" content="https://ernster.dev/o7Debrief/whats-new.html">
+<meta property="og:image" content="https://ernster.dev/o7Debrief/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="o7 Debrief - Commander Mission Debrief for Elite Dangerous">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What's new in o7 Debrief">
+<meta name="twitter:description" content="The release history of o7 Debrief, the Commander Mission Debrief for Elite Dangerous.">
+<meta name="twitter:image" content="https://ernster.dev/o7Debrief/assets/social-card.png">
+<link rel="canonical" href="https://ernster.dev/o7Debrief/whats-new.html">
+<meta name="author" content="Oliver Ernster">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d10">
+<style>
+  :root {
+    --bg: #0d0d10;
+    --surface: #16161d;
+    --edge: #2a2a33;
+    --accent: #f07b05;
+    --accent-soft: #f8a24a;
+    --text: #d7d7da;
+    --muted: #8a8a93;
+    --mono: 'Consolas', 'Cascadia Code', ui-monospace, 'SF Mono', monospace;
+    --sans: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    z-index: 10;
+  }
+  a { color: var(--accent-soft); text-decoration: none; }
+  a:hover { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.mini {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 0 8px;
+  }
+  header.mini img { width: 44px; height: 44px; }
+  header.mini .name {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  /* The short way round the site: the role pages, at the far end of the header.
+     On a phone the links drop beneath the name rather than crowding it. */
+  header.mini .mini-nav { margin-left: auto; display: flex; gap: 20px;
+    font-family: var(--mono); font-size: 14px; }
+  @media (max-width: 640px) { header.mini { flex-wrap: wrap; } }
+  section { padding: 40px 0; }
+  .eyebrow {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 10px;
+    margin-bottom: 28px;
+  }
+  h2.section-title {
+    font-family: var(--mono);
+    color: var(--text);
+    font-size: clamp(28px, 4vw, 36px);
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+  }
+  .section-sub {
+    color: var(--muted);
+    margin: 0 0 42px;
+    max-width: 780px;
+    font-size: 17px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  /* One card per release, newest first. The version sits in a pill above the
+     headline, drawn like the version chip on the download page. */
+  .changelog { display: grid; gap: 18px; }
+  .ver-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent-soft);
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    padding: 2px 12px;
+  }
+  .cl-entry h3 {
+    margin: 10px 0 8px;
+    font-size: 17px;
+    color: var(--text);
+    font-family: var(--mono);
+  }
+  .cl-entry ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .cl-entry li { margin: 0 0 6px; overflow-wrap: anywhere; }
+  .cl-entry li:last-child { margin-bottom: 0; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
+  .btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 15px;
+    border: 1px solid var(--edge);
+  }
+  .btn.ghost { background: var(--surface); color: var(--text); }
+  .btn.ghost:hover { background: var(--edge); }
+
+  footer {
+    border-top: 1px solid var(--edge);
+    margin-top: 32px;
+    padding: 32px 0 56px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer .mono { font-family: var(--mono); }
+</style>
+<script>window.goatcounter = {path: function (p) { return location.host + p }}</script>
+<script data-goatcounter="https://oernster.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="mini">
+      <a href="./"><img src="assets/o7Debrief.png" alt="o7 Debrief icon"></a>
+      <a href="./"><span class="name">o7 Debrief</span></a>
+      <nav class="mini-nav">
+        <a href="features.html">Features</a>
+        <a href="why.html">Why</a>
+        <a href="whats-new.html">What's New</a>
+        <a href="download.html">Download</a>
+      </nav>
+    </header>
+
+    <section id="whats-new">
+      <div class="eyebrow">Changelog</div>
+      <h2 class="section-title">What's new</h2>
+      <p class="section-sub">Recent releases have focused on making every figure in a debrief one you can trust and on bringing o7 Debrief to Linux: a crashed run is kept out of the next debrief, the journal is read in the order the game wrote it, outfitting and shipyard trade is priced, the history report is a small set of pages and the Flatpak has watched a real session through to its debrief. Earlier releases taught the session log to say what you did in plain English, measured the true credit change and named every death and bounty.</p>
+
+      <div class="changelog">
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v<!--VERSION-->2.8.0<!--/VERSION--></div>
+          <h3>Crashed runs kept apart; the journal read in the order it was written</h3>
+          <ul>
+            <li>A crash no longer merges two sessions. The game writes no Shutdown when it crashes, so the next debrief used to swallow the crashed run as well; a new game launch now starts a session of its own</li>
+            <li>Journal files are ordered by the date the game writes into each file's name rather than by when they last changed, so a journal restored from a backup is not taken for your latest session and a copy beside its original is read once</li>
+            <li>The live watcher finishes the old journal file before reading a new one from its first line, so no lines are lost when the game opens a new file</li>
+            <li>The first line of a journal file is no longer lost when an editor has re-saved it with an invisible byte-order mark</li>
+            <li>A balance stated in a form that is not an amount no longer stops the debrief; it is left out and named in the report's Notices</li>
+            <li>Torn journal lines and lines with no usable time are counted in the Notices, so a report built from part of the journal says so</li>
+            <li>A history holding two commanders reads every rank level from the commander the report names</li>
+            <li>A cut-off answer from the update check counts as a failed check and stays silent like any other</li>
+            <li>The README and this site now say exactly what the credit change covers and how a session is bracketed, crashed runs included</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.7.0</div>
+          <h3>A website in pages, with a way to support the project</h3>
+          <ul>
+            <li>The site was one long page. It is now a short home page with its own pages for what o7 Debrief does, why it exists and where to download it</li>
+            <li>The features page gains cards for things the app already did: the Nomad and ship-launched fighters, missions and Operations with their Merc Coins, kills that name the ship destroyed and the Notices block</li>
+            <li>o7 Debrief is free and stays free. The README and the home page now carry a donate button for anyone who wants to support its maintenance</li>
+            <li>The documentation no longer promises that a crashed session is debriefed after a timeout, since no such timeout exists. A crashed session is debriefed on demand with Debrief my last session</li>
+            <li>The site describes a ship purchase as it now appears: a row naming the ship and what it cost</li>
+            <li>The setup program's link to the site names ernster.dev/o7Debrief directly instead of an old address that only redirected</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.6.0</div>
+          <h3>Outfitting and shipyard trade, priced</h3>
+          <ul>
+            <li>Modules and ships bought and sold were not recorded at all. A new Outfitting and Shipyard section counts and prices each side separately, with ship transfers on lines of their own; each purchase, sale and transfer is a timeline row naming the item and its price</li>
+            <li>A new Priced this session card shows income less outgoings across every event the journal prices, labelled plainly as not the balance change</li>
+            <li>The credit balance now says when it was read, with "Read at login" and the time beneath the figure, in the Markdown export too. When a change cannot be measured it is left off the card instead of saying "Change unread"</li>
+            <li>Settlements moved from On Foot to Travel as "Settlements approached", since the journal reports the ship coming within range rather than anybody leaving the cockpit</li>
+            <li>Experimental effects are counted apart from modification rolls; applying one gets its own timeline row naming the effect</li>
+            <li>A long figure no longer paints over its own label; a long stat no longer runs over the card beside it</li>
+            <li>Buying something no longer raises the "banked a major payout" milestone</li>
+            <li>Bought and sold modules are named in English; prices in timeline rows are grouped the way the section totals are</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.5.3</div>
+          <h3>Start when I sign in works in the Flatpak</h3>
+          <ul>
+            <li>On Linux the Flatpak wrote its start-at-sign-in entry inside its own sandbox, where the desktop session never reads it. It now writes where the session looks, confirmed on a real reboot</li>
+            <li>If you had the setting on before, tick it off and on again after upgrading so the entry is rewritten where it belongs. Windows was never affected</li>
+            <li>On Ubuntu with the game under Proton, o7 Debrief has now watched a real session, produced the debrief when the game closed and opened it in a browser outside the sandbox; the documents and the site say so</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.5.2</div>
+          <h3>The report footer names the real version</h3>
+          <ul>
+            <li>Every debrief used to end with "o7 Debrief v0". The footer now states the version of the build that wrote it, in both the HTML and the Markdown report</li>
+            <li>The example report on this site is regenerated by the build, so it always matches the release published beside it</li>
+            <li>Finding the journal is tested for the first time, covering the Steam, Proton, Flatpak Steam and Wine locations it searches</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.5.1</div>
+          <h3>The two downloads side by side</h3>
+          <ul>
+            <li>The download page shows Windows and Linux side by side instead of one stacked under the other</li>
+            <li>Two messages you see now read as they should: the setup program's note for an install that finished without starting the app and the first-run notice pointing you at the tray icon</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.5.0</div>
+          <h3>A history report in pages; Linux offered on the site</h3>
+          <ul>
+            <li>Debrief my history to date now writes a small set of pages instead of one enormous file: an index with the newest month, one page per calendar month and a single shared stylesheet. It still opens straight from your own disk with no server, network or JavaScript</li>
+            <li>Only what changed is rewritten, so a fresh session touches one page rather than the whole set</li>
+            <li>A log covering more than one day heads each day with its date, while a single session still shows none. The footer states that every time is the journal's own UTC</li>
+            <li>Two optional settings: a single-file history capped at a set number of entries and a daily rollup, off by default, that folds older entries into one row per day per category</li>
+            <li>The download page offers the Linux Flatpak alongside Windows, stating plainly what had not yet been tested</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.4.2</div>
+          <h3>A tray looked for properly; a clear message when there is no journal</h3>
+          <ul>
+            <li>On Linux the app now waits a short grace period for a tray to appear rather than asking once at startup. If none appears it opens its home window instead of running out of sight</li>
+            <li>Where the tray icon appears on Linux it is drawn at the size the panel wants, rather than small and soft beside its neighbours; the artwork is refreshed too</li>
+            <li>When no journal can be found the app says so on screen, leading with the likeliest cause, instead of silently never appearing</li>
+            <li>The startup setting reads "Start o7 Debrief in the background when I sign in" and the splash no longer tells you to look bottom-right</li>
+            <li>The development guide covers building and running from source on Linux</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.4.1</div>
+          <h3>Linux fixes</h3>
+          <ul>
+            <li>The app asks the running desktop whether it draws a tray; where none appears the home screen opens, so o7 Debrief is never left running with nothing to reach it by</li>
+            <li>The Settings dialog was unreadable on a dark Linux desktop. Its radio buttons and tick box now carry their own colour</li>
+            <li>The home window now belongs to the launcher entry you started it from instead of opening as a separate item with a generic icon</li>
+            <li>The Flatpak sandbox now lets the app reach the desktop's tray watcher, so the icon appears where there is a tray</li>
+            <li>The Linux build scripts were fixed, as was a test that could delete a developer's virtual environment; the uninstall guard it exposed is stricter too</li>
+            <li>Nothing changes on Windows</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.4.0</div>
+          <h3>o7 Debrief runs on Linux</h3>
+          <ul>
+            <li>A Flatpak build has been built, installed and started on Ubuntu. At this release no debrief had yet been produced on Linux from a real journal; the notes said so plainly</li>
+            <li>On Linux the journal is found inside the game's Proton or Wine prefix, Steam installed as a Flatpak included, with nothing to configure</li>
+            <li>Start when I sign in works on Linux through an autostart entry</li>
+            <li>The tray icon appears on Ubuntu once the sandbox can reach the desktop's tray watcher</li>
+            <li>Launching o7 Debrief again brings up the home screen of the copy already running, on Windows as well as Linux. It works through a marker file rather than a socket, so the app still accepts no inbound connection</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.3.0</div>
+          <h3>Your session log says what you did</h3>
+          <ul>
+            <li>Every row now reads as a sentence built from what the journal records: an engineering roll names the blueprint, grade, module and engineer instead of repeating "Engineer Craft"</li>
+            <li>Modules, blueprints and materials are named in English, decoded from the game's internal tokens; a size and class read as the rating the game uses, such as 5A</li>
+            <li>Material trading at the raw, manufactured and encoded traders is in the report, each exchange naming both sides and the trader</li>
+            <li>Origin and destination are one Route field; figures no longer break across two lines or run into their labels</li>
+            <li>The configuration is checked against itself, so a setting nothing reads fails the build instead of going quietly unused</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.2.3</div>
+          <h3>Distances, spending and the true credit change</h3>
+          <ul>
+            <li>Jump distances were read as whole numbers only and thrown away, so Travel always said nought light years. They are now read as stated, which also lets the long-jump milestone fire for the first time</li>
+            <li>The headline credit change is the difference between the balances the journal states at each end of the session, so a session that ended poorer says so in red</li>
+            <li>The Fleet Carrier section reports the distance the carrier covered, naming which jumps the total covers</li>
+            <li>The Trade section totals what your buying cost; the Notices block now watches numeric fields as well as currency ones</li>
+            <li>The home screen gains a Check for updates button of its own</li>
+            <li>The setup program no longer vanishes when it closes a running copy to upgrade. It names the version you already have, checks that the launch afterwards happened and writes a log of every step</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.1.0</div>
+          <h3>An update check that respects you</h3>
+          <ul>
+            <li>The update check runs shortly after launch and once a day as well as on demand, asking GitHub anonymously whether a newer published release exists</li>
+            <li>When one is found you choose Download, Skip this version or Later. Download opens your platform's own installer; a skipped version never prompts again</li>
+            <li>A check that cannot reach GitHub stays silent on the automatic path and says so on the manual one. Your journal still never leaves your machine</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.0.0</div>
+          <h3>A release about telling the truth</h3>
+          <ul>
+            <li>A figure that was never read now says "No reading" instead of printing zero; a rank percentage holds its last reading rather than resetting</li>
+            <li>The systems in the header are read from the journal itself, so a session that visited four systems no longer reports none</li>
+            <li>A Notices block names any journal field the report expected and could not find</li>
+            <li>Every death row names who died, in what vehicle, the killer's ship by its readable name and what the rebuy cost</li>
+            <li>The site gains a Why it exists page and a download panel that keeps itself current</li>
+            <li>The setup program offers to close a running copy, shows real progress, closes itself when finished and refuses to write outside the install directory. It was rebuilt as a layered package held at full test coverage</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v1.6.0</div>
+          <h3>Missions and Operations, with Merc Coins</h3>
+          <ul>
+            <li>Completed missions name themselves and their faction, falling back to "Completed a mission" when the journal gives no title</li>
+            <li>An Operation names the Merc Coins it paid on its own row; the Missions section carries a session total</li>
+            <li>Merc Coins are totalled on their own and never added into your credits</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v1.5.0</div>
+          <h3>The Nomad, fighters and how a session ended</h3>
+          <ul>
+            <li>The Nomad is a control context of its own; deploying, docking and losing it each get a row naming the vessel</li>
+            <li>Vessel Hangar trading is counted in a new Ship-Launched Vessel section</li>
+            <li>Ship-launched fighters are covered too, each named from the journal</li>
+            <li>Death rows name who destroyed you, with their ship and rank where the journal records them, plus every attacker in a wing kill</li>
+            <li>Bounty rows name the ship you destroyed</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v1.3.0</div>
+          <h3>Much lighter on memory</h3>
+          <ul>
+            <li>Debrief my last session reads only the newest log file or two instead of your whole journal history</li>
+            <li>The tray app keeps only the session in progress, so leaving it running for days no longer grows its memory use</li>
+            <li>Debrief my history to date streams the journal one file at a time; the report it produces is exactly the same</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v1.2.1</div>
+          <h3>Newest first, clearer icons and a check for updates</h3>
+          <ul>
+            <li>The session log lists your most recent moments first, as do the per-activity tabs</li>
+            <li>Each log line's icon shows the activity it records, with the control mode riding along as a small tag</li>
+            <li>A new tray entry asks GitHub whether a newer release is out. It runs only when you click it and never downloads anything</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v1.0.0</div>
+          <h3>o7 Debrief reaches 1.0</h3>
+          <ul>
+            <li>A debrief covers your whole play session, from launch to quitting the game, even if you dipped out to the main menu partway through</li>
+            <li>Leave it in the tray and it writes your debrief by itself the moment you close the game</li>
+            <li>The header's ship type and name follow a mid-session ship swap</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v0.6.0</div>
+          <h3>The first public release</h3>
+          <ul>
+            <li>A free, local-first Windows tray app that turns your Elite Dangerous Player Journal into a self-contained Commander Mission Debrief</li>
+            <li>Debrief your last session or your whole history, automatically when you close the game or whenever you like afterwards</li>
+            <li>Every figure traces to a real journal entry. Each debrief is one file any browser opens, plus a plain-text version ready for Discord or Reddit</li>
+            <li>Settings for report format, save location and starting with Windows; no administrator rights, cloud, account or telemetry</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="cta">
+        <a class="btn ghost" href="https://github.com/oernster/o7Debrief/releases">View all releases on GitHub</a>
+      </div>
+    </section>
+
+    <footer>
+      <p class="mono">o7 Debrief</p>
+      <p>
+        Built by Oliver Ernster &middot; released under the GNU Lesser General Public Licence v3.0 (LGPL-3.0)
+        &middot; <a href="https://github.com/oernster/o7Debrief">github.com/oernster/o7Debrief</a>
+        &middot; <a href="https://ernster.dev">More of my work</a>
+      </p>
+      <p>Elite Dangerous is a trademark of Frontier Developments plc. This is an unofficial, fan-made tool.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
