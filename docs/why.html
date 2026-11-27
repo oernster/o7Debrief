@@ -140,6 +140,10 @@
     font-size: 14px;
   }
   footer .mono { font-family: var(--mono); }
+/* site-chrome-guard: a link in the top bar or footer never breaks inside itself; rows wrap
+   whole links instead and no bar is held to a fixed height. */
+header.mini .mini-nav { flex-wrap: wrap; row-gap: 6px; }
+header.mini .mini-nav a, footer a { white-space: nowrap; }
 </style>
 <script type="application/ld+json">
 {
