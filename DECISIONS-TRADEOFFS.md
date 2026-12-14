@@ -305,10 +305,11 @@ notice naming the event and the field.
 
 A carrier jump states where it arrived, not how far it came. The distance is
 the gap between consecutive arrivals and the report says how many legs it
-covers.
+covers. Where no leg could be measured it says there was no reading.
 
 - **Rather than:** inventing an origin for the first jump; presenting a short
-  total as the whole; leaving the distance out.
+  total as the whole; printing a zero for a carrier that jumped; leaving the
+  distance out.
 - **Gains:** a real distance with its gap stated.
 - **Costs:** the first leg of a session is never measured.
 

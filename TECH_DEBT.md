@@ -35,7 +35,7 @@ The consequence is worse than a possibly misspelled key. A schema that tracks th
 
 ### The mission path is now exercised; the Operations reward still is not
 
-The local journals have since gained real missions. Across 82 files they hold 11 `MissionCompleted` events, so the mission path as a whole is no longer untested against real data: the events parse, the rule fires and the rows name the mission and its faction from a real journal rather than from a fixture. That much has moved.
+The local journals have since gained real missions. Across 114 files they hold 11 `MissionCompleted` events, so the mission path as a whole is no longer untested against real data: the events parse, the rule fires and the rows name the mission and its faction from a real journal rather than from a fixture. That much has moved.
 
 The coins field has not. Every one of those 11 is an ordinary mission, none is an Operation and not one carries a field whose name contains either "merc" or "coin". Their full key set is Category, Category_Localised, Count, DestinationStation, DestinationSystem, Effect, Effect_Localised, Effects, Faction, FactionEffects, Influence, KillCount, LocalisedName, MaterialsReward, MissionID, Name, Name_Localised, Reputation, ReputationTrend, Reward, SystemAddress, TargetFaction, TargetType, TargetType_Localised and Trend: no coin field, no currency but credits. That is consistent with an ordinary mission paying no coins, so it neither confirms nor refutes the assumption. Every occurrence of "Coin" anywhere in the journals is still another commander's chat message.
 
