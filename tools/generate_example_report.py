@@ -109,6 +109,10 @@ _CRAFT_ROW = (
 )
 _MATERIAL_TRADE_ROW = "Traded 90 Ruthenium for 15 Technetium at the raw trader."
 
+# Tonnes refined per commodity, most first, as the Mining section lists them.
+_REFINED = (("Tritium", 14), ("Bromellite", 6), ("Low Temp. Diamonds", 4))
+_REFINED_TONNES = sum(tonnes for _, tonnes in _REFINED)
+
 # One row per session-log moment: (kind, domain, mode, time, label, credits,
 # system). The label is the displayed text; the domain decides its category
 # tab; credits feed the milestone scan. Enum members are named as strings so
@@ -137,7 +141,6 @@ _MOMENTS = (
         3800000,
         None,
     ),
-    ("REFINE", "MINING", "SHIP", "20:25:00", "Refined a commodity", 0, None),
     (
         "ENGINEER_CRAFT",
         "ENGINEERING",
@@ -217,7 +220,9 @@ def _activity() -> ActivityRollup:
             earned=Credits(512000),
             material_trades=1,
         ),
-        mining=MiningRollup(refined=1),
+        # Refining earns no timeline row (one event per tonne flooded it), so
+        # the sample shows it only here: the total, then tonnes per commodity.
+        mining=MiningRollup(refined=_REFINED_TONNES, by_commodity=_REFINED),
         missions=MissionRollup(completed=1, rewards=Credits(680000)),
         engineering=EngineeringRollup(crafted=1),
         exobiology=ExobiologyRollup(samples=1, sold=Credits(3800000)),

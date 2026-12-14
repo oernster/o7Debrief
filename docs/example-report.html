@@ -116,10 +116,6 @@ h2 { color: var(--accent-soft); font-size: 1.05rem; text-transform: uppercase;
 #logtab-trade:checked ~ .logtabs label[for="logtab-trade"] {
   background: var(--accent); color: var(--bg); border-color: var(--accent); }
 
-#logtab-mining:checked ~ #panel-mining { display: block; }
-#logtab-mining:checked ~ .logtabs label[for="logtab-mining"] {
-  background: var(--accent); color: var(--bg); border-color: var(--accent); }
-
 #logtab-missions:checked ~ #panel-missions { display: block; }
 #logtab-missions:checked ~ .logtabs label[for="logtab-missions"] {
   background: var(--accent); color: var(--bg); border-color: var(--accent); }
@@ -325,7 +321,13 @@ footer { color: var(--muted); font-size: 0.8rem; margin-top: 2.5rem;
       <div class="title">⛏️ Mining</div>
       <ul class="stats">
         
-        <li><span>Refined</span><span>1</span></li>
+        <li><span>Refined</span><span>24</span></li>
+        
+        <li><span>Tritium</span><span>14 t</span></li>
+        
+        <li><span>Bromellite</span><span>6 t</span></li>
+        
+        <li><span>Low Temp. Diamonds</span><span>4 t</span></li>
         
       </ul>
       
@@ -452,8 +454,6 @@ footer { color: var(--muted); font-size: 0.8rem; margin-top: 2.5rem;
   
   <input type="radio" name="logtab" id="logtab-trade" class="logtabs-radio">
   
-  <input type="radio" name="logtab" id="logtab-mining" class="logtabs-radio">
-  
   <input type="radio" name="logtab" id="logtab-missions" class="logtabs-radio">
   
   <input type="radio" name="logtab" id="logtab-engineering" class="logtabs-radio">
@@ -465,7 +465,7 @@ footer { color: var(--muted); font-size: 0.8rem; margin-top: 2.5rem;
   <input type="radio" name="logtab" id="logtab-on_foot" class="logtabs-radio">
   
   <div class="logtabs">
-    <label for="logtab-all">All (22)</label>
+    <label for="logtab-all">All (21)</label>
     
     <label for="logtab-travel">
       🚀 Travel (3)</label>
@@ -478,9 +478,6 @@ footer { color: var(--muted); font-size: 0.8rem; margin-top: 2.5rem;
     
     <label for="logtab-trade">
       💱 Trade (3)</label>
-    
-    <label for="logtab-mining">
-      ⛏️ Mining (1)</label>
     
     <label for="logtab-missions">
       📋 Missions (1)</label>
@@ -536,12 +533,6 @@ footer { color: var(--muted); font-size: 0.8rem; margin-top: 2.5rem;
         <span>
           <span class="mode" title="Ship">S</span>
           Applied Overcharged Weapon grade 5 to a Medium Gimballed Multi-Cannon at Tod &#39;The Blaster&#39; McQuinn.</span>
-      </li>      <li>
-        <span class="t">20:25:00</span>
-        <span class="ico">⛏️</span>
-        <span>
-          <span class="mode" title="Ship">S</span>
-          Refined a commodity</span>
       </li>      <li>
         <span class="t">20:20:00</span>
         <span class="ico">🍃</span>
@@ -752,18 +743,6 @@ footer { color: var(--muted); font-size: 0.8rem; margin-top: 2.5rem;
         <span>
           <span class="mode" title="Ship">S</span>
           Bought cargo</span>
-      </li>
-    </ul>
-  </div>
-  
-  <div class="panel logpanel" id="panel-mining">
-    <ul class="timeline">
-            <li>
-        <span class="t">20:25:00</span>
-        <span class="ico">⛏️</span>
-        <span>
-          <span class="mode" title="Ship">S</span>
-          Refined a commodity</span>
       </li>
     </ul>
   </div>
