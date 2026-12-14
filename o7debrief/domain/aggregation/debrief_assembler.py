@@ -18,6 +18,7 @@ from o7debrief.domain.aggregation.carrier_distance import (
     leg_distances,
     star_positions,
 )
+from o7debrief.domain.aggregation.commodity_tally import refined_by_commodity
 from o7debrief.domain.model.conceptual_moment import ConceptualMoment
 from o7debrief.domain.model.rank_delta import RankDelta
 from o7debrief.domain.model.rollups import (
@@ -192,7 +193,10 @@ def _trade(moments: tuple[ConceptualMoment, ...]) -> TradeRollup:
 
 
 def _mining(moments: tuple[ConceptualMoment, ...]) -> MiningRollup:
-    return MiningRollup(refined=_count(moments, MomentKind.REFINE))
+    return MiningRollup(
+        refined=_count(moments, MomentKind.REFINE),
+        by_commodity=refined_by_commodity(moments),
+    )
 
 
 def _missions(moments: tuple[ConceptualMoment, ...]) -> MissionRollup:

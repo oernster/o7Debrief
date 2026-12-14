@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import sys
 import tomllib
+from dataclasses import replace
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -283,17 +284,8 @@ def _number_format() -> NumberFormat:
     """
     with _TAXONOMY.open("rb") as handle:
         table = tomllib.load(handle)["format"]
-    return NumberFormat(
-        credits_suffix=table["credits_suffix"],
-        coins_suffix=table["coins_suffix"],
-        distance_suffix=table["distance_suffix"],
-        thousands=table["thousands"],
-        duration_format=table["duration_format"],
-        time_format=table["time_format"],
-        datetime_format=_SAMPLE_DATETIME_FORMAT,
-        date_format=table["date_format"],
-        month_format=table["month_format"],
-        timezone_label=table["timezone_label"],
+    return replace(
+        NumberFormat.from_table(table), datetime_format=_SAMPLE_DATETIME_FORMAT
     )
 
 

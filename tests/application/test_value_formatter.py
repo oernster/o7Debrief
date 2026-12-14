@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from o7debrief.application.services.value_formatter import (
-    NumberFormat,
-    ValueFormatter,
-)
+from dataclasses import replace
+
+from o7debrief.application.services.value_formatter import ValueFormatter
 from tests.application.fakes import number_format
 
 
@@ -14,20 +13,7 @@ def _grouped() -> ValueFormatter:
 
 
 def _ungrouped() -> ValueFormatter:
-    fmt = number_format()
-    plain = NumberFormat(
-        credits_suffix=fmt.credits_suffix,
-        coins_suffix=fmt.coins_suffix,
-        distance_suffix=fmt.distance_suffix,
-        thousands=False,
-        duration_format=fmt.duration_format,
-        time_format=fmt.time_format,
-        datetime_format=fmt.datetime_format,
-        date_format=fmt.date_format,
-        month_format=fmt.month_format,
-        timezone_label=fmt.timezone_label,
-    )
-    return ValueFormatter(plain)
+    return ValueFormatter(replace(number_format(), thousands=False))
 
 
 def test_integer_groups_thousands_when_enabled() -> None:
@@ -58,6 +44,11 @@ def test_coins_carry_their_own_suffix() -> None:
 
 def test_coins_respect_the_grouping_flag() -> None:
     assert _ungrouped().coins(2500) == "2500 Merc Coins"
+
+
+def test_tonnage_carries_its_suffix_and_respects_grouping() -> None:
+    assert _grouped().tonnes(1316) == "1,316 t"
+    assert _ungrouped().tonnes(1316) == "1316 t"
 
 
 def test_signed_credits_prefixes_sign_both_ways() -> None:

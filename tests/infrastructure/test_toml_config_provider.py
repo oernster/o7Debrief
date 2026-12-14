@@ -43,6 +43,7 @@ _READ_MOMENT_KEYS = frozenset(
         "where_contains",
         "where_present",
         "spend_field",
+        "timeline",
     }
 )
 
@@ -120,6 +121,14 @@ def test_material_trade_rule_is_trade_with_no_credit_flow() -> None:
     assert trade.credits_field is None
     assert trade.credits_array_field is None
     assert trade.magnitude_field is None
+
+
+def test_only_refining_is_kept_out_of_the_timeline() -> None:
+    """A refinery writes a tonne per event; the Mining section totals them."""
+    hidden = [
+        rule.event_type for rule in _provider().load().rules if not rule.in_timeline
+    ]
+    assert hidden == ["MiningRefined"]
 
 
 def test_foot_mode_maps_to_on_foot() -> None:

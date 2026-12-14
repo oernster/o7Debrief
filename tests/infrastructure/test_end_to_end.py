@@ -145,19 +145,7 @@ def _taxonomy_path() -> Path:
 
 def _number_format(path: Path) -> NumberFormat:
     with open(path, "rb") as handle:
-        table = tomllib.load(handle)["format"]
-    return NumberFormat(
-        credits_suffix=table["credits_suffix"],
-        coins_suffix=table["coins_suffix"],
-        distance_suffix=table["distance_suffix"],
-        thousands=table["thousands"],
-        duration_format=table["duration_format"],
-        time_format=table["time_format"],
-        datetime_format=table["datetime_format"],
-        date_format=table["date_format"],
-        month_format=table["month_format"],
-        timezone_label=table["timezone_label"],
-    )
+        return NumberFormat.from_table(tomllib.load(handle)["format"])
 
 
 def _one_shot(journal_dir, export_dir, state_dir) -> OneShotDebriefService:

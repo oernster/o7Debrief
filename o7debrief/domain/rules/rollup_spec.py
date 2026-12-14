@@ -88,6 +88,10 @@ class MomentRule:
     where_contains: tuple[str, ...] = ()
     where_present: str | None = None
     text_template: str | None = None
+    # Whether the moment earns a row of its own in the timeline. A refinery
+    # writes one event per tonne, so a mining session printed hundreds of
+    # identical rows; such a rule says false and its section states the totals.
+    in_timeline: bool = True
 
 
 @dataclass(frozen=True, slots=True)

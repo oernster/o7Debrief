@@ -25,6 +25,8 @@ from o7debrief.application.services.presenter_sections import (
     build_headline,
     build_month_titles,
     build_ranks,
+)
+from o7debrief.application.services.presenter_timeline import (
     build_timeline,
     build_timeline_categories,
 )

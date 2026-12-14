@@ -9,6 +9,7 @@ purely to reformat them; the wall clock is never read here.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
@@ -49,6 +50,7 @@ class NumberFormat:
     credits_suffix: str
     coins_suffix: str
     distance_suffix: str
+    tonnage_suffix: str
     thousands: bool
     duration_format: str
     time_format: str
@@ -56,6 +58,16 @@ class NumberFormat:
     date_format: str
     month_format: str
     timezone_label: str
+
+    @classmethod
+    def from_table(cls, table: Mapping[str, object]) -> NumberFormat:
+        """Return the format read from the taxonomy ``[format]`` table.
+
+        The table's keys are the field names, so this is the one place that
+        knows the mapping; the application, its tests and the example-report
+        tool each used to spell it out for themselves.
+        """
+        return cls(**{name: table[name] for name in cls.__dataclass_fields__})
 
 
 class ValueFormatter:
@@ -79,6 +91,10 @@ class ValueFormatter:
     def coins(self, value: int) -> str:
         """Return a Merc Coins amount grouped and suffixed (for example Merc Coins)."""
         return f"{self.integer(value)}{_SUFFIX_SEPARATOR}{self._fmt.coins_suffix}"
+
+    def tonnes(self, value: int) -> str:
+        """Return a tonnage grouped and suffixed (for example t)."""
+        return f"{self.integer(value)}{_SUFFIX_SEPARATOR}{self._fmt.tonnage_suffix}"
 
     def distance(self, value: float) -> str:
         """Return a distance grouped, rounded and suffixed (for example ly).

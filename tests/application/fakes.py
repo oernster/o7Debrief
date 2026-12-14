@@ -57,6 +57,7 @@ def number_format() -> NumberFormat:
         credits_suffix="Cr",
         coins_suffix="Merc Coins",
         distance_suffix="ly",
+        tonnage_suffix="t",
         thousands=True,
         duration_format="{hours}h {minutes}m",
         time_format="%H:%M:%S",

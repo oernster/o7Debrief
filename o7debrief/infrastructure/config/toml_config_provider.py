@@ -72,6 +72,10 @@ _WHERE_PRESENT = "where_present"
 # was written; nothing read the key, so it parsed and was discarded and every
 # row in every report fell back to its kind label instead.
 _TEXT = "text"
+# Whether the moment earns a timeline row. A rule that omits the key does, so
+# only a rule that says false (one row per refined tonne) is kept out.
+_TIMELINE = "timeline"
+_IN_TIMELINE_BY_DEFAULT = True
 _SCHEMA_VERSION = "schema_version"
 _APP_NAME = "app_name"
 _LICENSE = "license"
@@ -249,6 +253,7 @@ def _build_rules(data: dict[str, Any]) -> tuple[MomentRule, ...]:
                 where_contains=_where_tokens(moment.get(_WHERE_CONTAINS)),
                 where_present=moment.get(_WHERE_PRESENT),
                 text_template=moment.get(_TEXT),
+                in_timeline=moment.get(_TIMELINE, _IN_TIMELINE_BY_DEFAULT),
             )
         )
     return tuple(rules)

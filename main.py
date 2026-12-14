@@ -167,18 +167,9 @@ _LICENCE_FALLBACK = (
 # offers. Nothing is downloaded or run by the check itself.
 _RELEASES_API_URL = "https://api.github.com/repos/oernster/o7Debrief/releases/latest"
 
-# The taxonomy table and keys that populate the display NumberFormat.
+# The taxonomy table that populates the display NumberFormat; its keys are the
+# format's own field names, read by NumberFormat.from_table.
 _FORMAT_TABLE = "format"
-_KEY_CREDITS_SUFFIX = "credits_suffix"
-_KEY_COINS_SUFFIX = "coins_suffix"
-_KEY_DISTANCE_SUFFIX = "distance_suffix"
-_KEY_THOUSANDS = "thousands"
-_KEY_DURATION_FORMAT = "duration_format"
-_KEY_TIME_FORMAT = "time_format"
-_KEY_DATETIME_FORMAT = "datetime_format"
-_KEY_DATE_FORMAT = "date_format"
-_KEY_MONTH_FORMAT = "month_format"
-_KEY_TIMEZONE_LABEL = "timezone_label"
 
 # The taxonomy table and keys that bound and split a whole-history debrief.
 _HISTORY_TABLE = "history"
@@ -430,19 +421,7 @@ def _load_number_format(taxonomy_path: Path) -> NumberFormat:
     """
     with taxonomy_path.open("rb") as handle:
         data = tomllib.load(handle)
-    table = data[_FORMAT_TABLE]
-    return NumberFormat(
-        credits_suffix=table[_KEY_CREDITS_SUFFIX],
-        coins_suffix=table[_KEY_COINS_SUFFIX],
-        distance_suffix=table[_KEY_DISTANCE_SUFFIX],
-        thousands=table[_KEY_THOUSANDS],
-        duration_format=table[_KEY_DURATION_FORMAT],
-        time_format=table[_KEY_TIME_FORMAT],
-        datetime_format=table[_KEY_DATETIME_FORMAT],
-        date_format=table[_KEY_DATE_FORMAT],
-        month_format=table[_KEY_MONTH_FORMAT],
-        timezone_label=table[_KEY_TIMEZONE_LABEL],
-    )
+    return NumberFormat.from_table(data[_FORMAT_TABLE])
 
 
 def _load_history_options(taxonomy_path: Path) -> HistoryOptions:

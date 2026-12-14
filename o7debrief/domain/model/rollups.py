@@ -88,9 +88,14 @@ class TradeRollup:
 
 @dataclass(frozen=True, slots=True)
 class MiningRollup:
-    """Mining summary: refining events completed."""
+    """Mining summary: refining events completed and the tonnes per commodity.
+
+    ``by_commodity`` pairs each commodity's readable name with the tonnes
+    refined, most first. Each refine event is one tonne.
+    """
 
     refined: int = 0
+    by_commodity: tuple[tuple[str, int], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

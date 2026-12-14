@@ -244,7 +244,9 @@ kind = "market_buy"
 # to share the magnitude channel, which worked only while nothing summed
 # magnitude across kinds: magnitude is also a jump distance in light years.
 spend_field = "TotalCost"
-text = "Bought {{ Count }} t of {{ Type }} at {{ BuyPrice }} Cr each."
+# Type is the internal key ("medicaldiagnosticequipment"); Type_Localised is the
+# readable name and rides only some lines, so it is preferred where present.
+text = "Bought {{ Count }} t of {{ Type_Localised | default(Type, true) }} at {{ BuyPrice }} Cr each."
 
 [[moment]]
 event = "MarketSell"
@@ -252,7 +254,7 @@ domain = "trade"
 mode = "ship"
 kind = "market_sell"
 credits_field = "TotalSale"
-text = "Sold {{ Count }} t of {{ Type }} for {{ TotalSale }} Cr."
+text = "Sold {{ Count }} t of {{ Type_Localised | default(Type, true) }} for {{ TotalSale }} Cr."
 
 # An exchange at a raw, manufactured or encoded material trader. This is trading
 # without credits: the commander pays in one material and is paid in another, so
@@ -278,7 +280,13 @@ event = "MiningRefined"
 domain = "mining"
 mode = "ship"
 kind = "refine"
-text = "Refined a tonne of {{ Type }}."
+# A refinery writes one event per tonne, so a session held hundreds of rows all
+# reading the same. The Mining section totals the tonnes per commodity instead,
+# so these moments stay out of the timeline.
+timeline = false
+# Type here is a token ("$tritium_name;"), never a name; Type_Localised
+# ("Tritium") is what a reader sees, with Type kept only as a fallback.
+text = "Refined a tonne of {{ Type_Localised | default(Type, true) }}."
 
 [[moment]]
 event = "MissionCompleted"
@@ -899,6 +907,7 @@ tiers = [
 credits_suffix = "Cr"
 coins_suffix = "Merc Coins"
 distance_suffix = "ly"
+tonnage_suffix = "t"
 thousands = true
 duration_format = "{hours}h {minutes}m"
 time_format = "%H:%M:%S"

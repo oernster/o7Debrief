@@ -147,7 +147,17 @@ def _trade_stats(rollup, fmt, resolver) -> tuple[DomainStat, ...]:
 
 
 def _mining_stats(rollup, fmt, resolver) -> tuple[DomainStat, ...]:
-    return (_stat(resolver, _REFINED, fmt.integer(rollup.refined)),)
+    """The refined total, then the tonnes of each commodity, most first.
+
+    A commodity's name is the journal's own reading, so it labels its line as
+    it stands rather than through the resolver.
+    """
+    total = _stat(resolver, _REFINED, fmt.integer(rollup.refined))
+    per_commodity = tuple(
+        DomainStat(label=name, value_display=fmt.tonnes(tonnes))
+        for name, tonnes in rollup.by_commodity
+    )
+    return (total, *per_commodity)
 
 
 def _missions_stats(rollup, fmt, resolver) -> tuple[DomainStat, ...]:

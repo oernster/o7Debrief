@@ -289,6 +289,7 @@ def _moment_from(
         spend_delta=_spend_from(event, rule),
         detail=event.fields + extra_detail,
         text_template=rule.text_template or _NO_TEMPLATE,
+        in_timeline=rule.in_timeline,
     )
 
 

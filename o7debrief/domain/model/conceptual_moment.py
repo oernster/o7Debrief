@@ -52,6 +52,9 @@ class ConceptualMoment:
     # alongside the detail it is rendered against and the presenter does the
     # rest. Empty means the rule declared no wording and the label stands.
     text_template: str = ""
+    # Carried from the matching rule: False keeps the moment out of the
+    # timeline while it still counts towards its domain's rollup.
+    in_timeline: bool = True
 
     def __post_init__(self) -> None:
         if not self.label:
