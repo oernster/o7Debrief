@@ -67,6 +67,10 @@ _CARRIER_PARTIAL = (
     "carrier.distance_partial",
     "over {measured} of {total} jumps",
 )
+# Shown in place of the distance when not one leg could be measured. A total of
+# nothing over no measured legs printed "0.0 ly", which reads as a carrier that
+# did not move rather than one whose starting point the journal never stated.
+_CARRIER_DISTANCE_UNKNOWN = ("carrier.distance_unknown", "No reading")
 _SAMPLES = ("exobiology.samples", "Samples")
 _SOLD = ("exobiology.sold", "Organic data sold")
 _DEPLOYMENTS = ("srv.deployments", "Deployments")
@@ -207,6 +211,8 @@ def _carrier_distance(rollup, fmt, resolver) -> tuple[str, str | None]:
     the whole distance. The qualifier is returned separately from the distance
     so the renderer can wrap the prose without breaking the quantity.
     """
+    if rollup.legs_measured == 0 and rollup.legs_total > 0:
+        return resolver.generic(*_CARRIER_DISTANCE_UNKNOWN), None
     distance = fmt.distance(rollup.distance_ly)
     if rollup.legs_measured >= rollup.legs_total:
         return distance, None

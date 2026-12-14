@@ -55,12 +55,27 @@ def test_an_unmeasurable_first_leg_is_declared_rather_than_hidden() -> None:
     assert stats["Distance"] == ("3,296.2 ly", "over 8 of 9 jumps")
 
 
-def test_a_run_with_no_stated_positions_reports_no_distance() -> None:
+def test_a_run_with_no_measured_leg_says_there_was_no_reading() -> None:
+    """No leg measured is no reading, never a distance of nothing.
+
+    A real session made one carrier jump with no stated origin and its report
+    read "0.0 ly over 0 of 1 jumps", which says the carrier did not move. The
+    slot has to hold something, so it says the journal gave no reading.
+    """
     stats = _carrier_stats(
         CarrierRollup(jumps=3, distance_ly=0.0, legs_measured=0, legs_total=3)
     )
 
-    assert stats["Distance"] == ("0.0 ly", "over 0 of 3 jumps")
+    assert stats["Distance"] == ("No reading", None)
+
+
+def test_the_no_reading_wording_is_configurable() -> None:
+    stats = _carrier_stats(
+        CarrierRollup(jumps=1, distance_ly=0.0, legs_measured=0, legs_total=1),
+        labels=(("label.carrier.distance_unknown", "Not measured"),),
+    )
+
+    assert stats["Distance"] == ("Not measured", None)
 
 
 def test_the_partial_wording_is_configurable() -> None:
