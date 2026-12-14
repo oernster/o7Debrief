@@ -406,6 +406,20 @@ entry lacks a name the template needs, the row falls back to its plain label.
   engineer; a reader is never shown a gap they would take for a fact.
 - **Costs:** a template mistake shows as a plain label rather than an error.
 
+### Refining is summarised by commodity, not logged per tonne
+
+A refinery reports every tonne as its own event. The Mining section totals
+the tonnes of each commodity, named as the game names it to a player;
+refining earns no row in the log. Whether an event earns a row is set on its
+rule in the configuration.
+
+- **Rather than:** a row per tonne, which buried a session's other events
+  under hundreds of identical lines; a refined count that never said what
+  was refined.
+- **Gains:** a mining session reads as what was mined; any other event that
+  floods the log can be taken out of it with one line of configuration.
+- **Costs:** the log no longer shows when each tonne was refined.
+
 ### Module names decoded from the token
 
 The journal states no readable module name, so the English is decoded from

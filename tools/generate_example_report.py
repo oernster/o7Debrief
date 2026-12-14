@@ -108,6 +108,11 @@ _CRAFT_ROW = (
     "at Tod 'The Blaster' McQuinn."
 )
 _MATERIAL_TRADE_ROW = "Traded 90 Ruthenium for 15 Technetium at the raw trader."
+# Market rows name the commodity as a player reads it (Type_Localised), never
+# the journal's internal key. Their totals match the Trade card's spent and
+# earned figures; the sale is refined cargo from the Mining card.
+_MARKET_BUY_ROW = "Bought 150 t of Tritium at 2560 Cr each."
+_MARKET_SELL_ROW = "Sold 4 t of Low Temp. Diamonds for 512000 Cr."
 
 # Tonnes refined per commodity, most first, as the Mining section lists them.
 _REFINED = (("Tritium", 14), ("Bromellite", 6), ("Low Temp. Diamonds", 4))
@@ -127,8 +132,8 @@ _MOMENTS = (
     ("BOUNTY", "COMBAT", "SHIP", "19:20:00", "Collected a bounty", 725000, None),
     ("BOUNTY", "COMBAT", "SHIP", "19:22:00", "Collected a bounty", 0, None),
     ("BOND", "COMBAT", "SHIP", "19:25:00", "Earned a combat bond", 120000, None),
-    ("MARKET_BUY", "TRADE", "SHIP", "19:30:00", "Bought cargo", 0, None),
-    ("MARKET_SELL", "TRADE", "SHIP", "19:45:00", "Sold cargo", 512000, None),
+    ("MARKET_BUY", "TRADE", "SHIP", "19:30:00", _MARKET_BUY_ROW, 0, None),
+    ("MARKET_SELL", "TRADE", "SHIP", "19:45:00", _MARKET_SELL_ROW, 512000, None),
     ("SELL_EXPLORATION", "EXPLORATION", "SHIP", "19:50:00", "Sold data", 1840000, None),
     ("DISEMBARK", "ON_FOOT", "ON_FOOT", "20:00:00", "Disembarked", 0, None),
     ("EXOBIO_SAMPLE", "EXOBIOLOGY", "ON_FOOT", "20:02:00", "Took a sample", 0, None),

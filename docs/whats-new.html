@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's new in o7 Debrief: release history</title>
-<meta name="description" content="o7 Debrief's release history: crashed runs kept out of the next debrief, outfitting and shipyard trade priced, a history report in pages, Linux as a Flatpak, a session log in plain English and the true credit change.">
+<meta name="description" content="o7 Debrief's release history: mining summarised by commodity, crashed runs kept out of the next debrief, outfitting and shipyard trade priced, a history report in pages, Linux as a Flatpak, a session log in plain English and the true credit change.">
 <link rel="icon" href="assets/o7Debrief.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="o7 Debrief">
 <meta property="og:title" content="What's new in o7 Debrief: release history">
-<meta property="og:description" content="Crashed runs kept out of the next debrief, outfitting and shipyard trade priced, a history report in pages, Linux as a Flatpak and a session log in plain English.">
+<meta property="og:description" content="Mining summarised by commodity, crashed runs kept out of the next debrief, outfitting and shipyard trade priced, a history report in pages, Linux as a Flatpak and a session log in plain English.">
 <meta property="og:url" content="https://ernster.dev/o7Debrief/whats-new.html">
 <meta property="og:image" content="https://ernster.dev/o7Debrief/assets/social-card.png">
 <meta property="og:image:width" content="1200">
@@ -174,12 +174,22 @@ header.mini .mini-nav a, footer a { white-space: nowrap; }
     <section id="whats-new">
       <div class="eyebrow">Changelog</div>
       <h2 class="section-title">What's new</h2>
-      <p class="section-sub">Recent releases have focused on making every figure in a debrief one you can trust and on bringing o7 Debrief to Linux: a crashed run is kept out of the next debrief, the journal is read in the order the game wrote it, outfitting and shipyard trade is priced, the history report is a small set of pages and the Flatpak has watched a real session through to its debrief. Earlier releases taught the session log to say what you did in plain English, measured the true credit change and named every death and bounty.</p>
+      <p class="section-sub">Recent releases have focused on making every figure in a debrief one you can trust and on bringing o7 Debrief to Linux: a mining session is summarised by commodity, a crashed run is kept out of the next debrief, the journal is read in the order the game wrote it, outfitting and shipyard trade is priced, the history report is a small set of pages and the Flatpak has watched a real session through to its debrief. Earlier releases taught the session log to say what you did in plain English, measured the true credit change and named every death and bounty.</p>
 
       <div class="changelog">
 
         <div class="card cl-entry">
-          <div class="ver-tag">v<!--VERSION-->2.8.0<!--/VERSION--></div>
+          <div class="ver-tag">v<!--VERSION-->2.8.1<!--/VERSION--></div>
+          <h3>Mining summarised by commodity; commodities named in English</h3>
+          <ul>
+            <li>The refinery reports one tonne at a time, so a mining session filled the log with hundreds of identical rows. The Mining section now lists the tonnes of each commodity refined, most first, beneath the total; refining no longer adds rows to the log</li>
+            <li>Refined, bought and sold commodities could appear under the journal's internal key, such as $tritium_name;. They now carry the name the game shows you, such as Tritium or Low Temp. Diamonds</li>
+            <li>This site gains this What's New page, keeps links in its top bar and footer whole on narrow screens and counts page loads with GoatCounter. The counter is on the website only: the app and its reports carry no script and the update check remains the app's only network request</li>
+          </ul>
+        </div>
+
+        <div class="card cl-entry">
+          <div class="ver-tag">v2.8.0</div>
           <h3>Crashed runs kept apart; the journal read in the order it was written</h3>
           <ul>
             <li>A crash no longer merges two sessions. The game writes no Shutdown when it crashes, so the next debrief used to swallow the crashed run as well; a new game launch now starts a session of its own</li>
