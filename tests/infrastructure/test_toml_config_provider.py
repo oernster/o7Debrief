@@ -44,6 +44,7 @@ _READ_MOMENT_KEYS = frozenset(
         "where_present",
         "spend_field",
         "timeline",
+        "once_per",
     }
 )
 
@@ -129,6 +130,16 @@ def test_only_refining_is_kept_out_of_the_timeline() -> None:
         rule.event_type for rule in _provider().load().rules if not rule.in_timeline
     ]
     assert hidden == ["MiningRefined"]
+
+
+def test_only_a_body_scan_is_kept_once_per_body() -> None:
+    """One body scanned on arrival and again in detail is one body scanned."""
+    once = {
+        rule.event_type: rule.once_per
+        for rule in _provider().load().rules
+        if rule.once_per is not None
+    }
+    assert once == {"Scan": "BodyName"}
 
 
 def test_foot_mode_maps_to_on_foot() -> None:

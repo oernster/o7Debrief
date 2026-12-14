@@ -187,6 +187,9 @@ event = "Scan"
 domain = "exploration"
 mode = "ship"
 kind = "scan_body"
+# The game writes a Scan each time a body is scanned, often twice in a minute
+# (on arrival, then in detail), so one body is one moment: the earliest.
+once_per = "BodyName"
 text = "Scanned {{ BodyName }}."
 
 [[moment]]
@@ -246,7 +249,10 @@ kind = "market_buy"
 spend_field = "TotalCost"
 # Type is the internal key ("medicaldiagnosticequipment"); Type_Localised is the
 # readable name and rides only some lines, so it is preferred where present.
-text = "Bought {{ Count }} t of {{ Type_Localised | default(Type, true) }} at {{ BuyPrice }} Cr each."
+# A bare key is one lowercase word ("steel", "tritium"); the material filter
+# title-cases it exactly as it does a raw material and leaves a readable name
+# untouched, so the row agrees with the Mining card that names the same cargo.
+text = "Bought {{ Count }} t of {{ Type_Localised | default(Type, true) | material }} at {{ BuyPrice }} Cr each."
 
 [[moment]]
 event = "MarketSell"
@@ -254,7 +260,7 @@ domain = "trade"
 mode = "ship"
 kind = "market_sell"
 credits_field = "TotalSale"
-text = "Sold {{ Count }} t of {{ Type_Localised | default(Type, true) }} for {{ TotalSale }} Cr."
+text = "Sold {{ Count }} t of {{ Type_Localised | default(Type, true) | material }} for {{ TotalSale }} Cr."
 
 # An exchange at a raw, manufactured or encoded material trader. This is trading
 # without credits: the commander pays in one material and is paid in another, so
@@ -538,7 +544,11 @@ mode = "ship"
 kind = "module_buy"
 # The price rides the spend channel, never credits. See MarketBuy above.
 spend_field = "BuyPrice"
-text = "Bought a {{ BuyItem | module }} for {{ BuyPrice | credits }}."
+# An outfitting line states the game's own name for the module (BuyItem_Localised,
+# SellItem_Localised). The module filter uses it and adds only what the name
+# leaves out (the rating, a hardpoint's size and mount), so a variant reads as
+# the game names it ("Retributor") rather than as a decoded token.
+text = "Bought a {{ BuyItem | module(BuyItem_Localised | default('', true)) }} for {{ BuyPrice | credits }}."
 
 [[moment]]
 event = "ModuleSell"
@@ -546,7 +556,7 @@ domain = "shipyard"
 mode = "ship"
 kind = "module_sell"
 credits_field = "SellPrice"
-text = "Sold a {{ SellItem | module }} for {{ SellPrice | credits }}."
+text = "Sold a {{ SellItem | module(SellItem_Localised | default('', true)) }} for {{ SellPrice | credits }}."
 
 # A stored module sold from the shipyard's storage rather than off the ship.
 # It is a sale like any other and is counted with them.
@@ -556,7 +566,7 @@ domain = "shipyard"
 mode = "ship"
 kind = "module_sell"
 credits_field = "SellPrice"
-text = "Sold a stored {{ SellItem | module }} for {{ SellPrice | credits }}."
+text = "Sold a stored {{ SellItem | module(SellItem_Localised | default('', true)) }} for {{ SellPrice | credits }}."
 
 # A ship bought. This is the priced half of a purchase: the ShipyardNew that
 # follows names the ship but states no price, so the purchase is recorded here

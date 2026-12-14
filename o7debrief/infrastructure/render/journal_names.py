@@ -6,11 +6,13 @@ printing them in a Commander's report is the same defect as printing the name of
 a moment's kind, because the reader is shown the shape of the data rather than
 the thing it describes.
 
-There is nowhere to look the readable name up. The journal states one for some
-values (a material's ``Name_Localised``, an experimental effect's
-``ExperimentalEffect_Localised``) and never for a module: across 182 fitted
-modules in a real journal, not one carried an ``Item_Localised``. So the English
-has to be decoded from the token itself.
+The journal states a readable name for some values (a material's
+``Name_Localised``, an experimental effect's ``ExperimentalEffect_Localised``)
+and never for a fitted module: across 182 in a real journal, not one carried an
+``Item_Localised``. So an engineering row's English is decoded from the token
+itself. An outfitting line is the exception: all 274 in the same journals named
+the module as the game does. That name is used where it is given, with only the
+rating, size and mount it leaves out decoded from the token.
 
 That decode is deliberately structural; the honesty rule shapes it. Every word
 out is one of three things: a part of the token transliterated, a named
@@ -153,17 +155,39 @@ class NameHumaniser:
             text = text[: -len(vocabulary.token_close)]
         return text
 
-    def module(self, token: object) -> str:
+    def _stated(self, name: object) -> str:
+        """Return the game's own name for a module, else empty when unusable.
+
+        A stated name still holding a localisation key (a real fighter bay line
+        named itself "$Int_FighterBay_Size5_Class1_Name; (Free)") is not a name.
+        """
+        text = _as_text(name).strip()
+        vocabulary = self._vocabulary
+        for marker in (vocabulary.token_open, vocabulary.token_close):
+            if marker and marker in text:
+                return _EMPTY
+        return text
+
+    def module(self, token: object, stated: object = _EMPTY) -> str:
         """Return a fitted module's English name, for example "5D Sensors".
 
         The size and class fold into the game's own rating notation; a mount and
         a physical size move in front of the module they describe, which is the
         order English wants ("Medium Gimballed Multi-Cannon"). Anything left is
         kept in the order the token stated it.
+
+        ``stated`` is the game's own name where the event carries one (an
+        outfitting line does; an engineering line never has). It replaces the
+        decoded words, since it names variants the token cannot ("Retributor")
+        and needs no vocabulary, while the rating, size and mount are still read
+        from the token because the game's name leaves them out ("FSD" for 5A and
+        5E alike). A mount the name already says ("Turret") is not said twice;
+        a grade is dropped, since the game's armour name already states it.
         """
+        given = self._stated(stated)
         text = self._unwrap(_as_text(token))
         if not text or _PART_SEPARATOR not in text:
-            return self._word(text) if text else _EMPTY
+            return given or (self._word(text) if text else _EMPTY)
         parts = self._strip_suffix(
             self._strip_prefix(text.lower().split(_PART_SEPARATOR))
         )
@@ -187,11 +211,16 @@ class NameHumaniser:
                     grade = value
                     continue
             if part in self._vocabulary.mounts:
-                mounts.append(self._vocabulary.mounts[part])
+                if not given or part.title() not in given.split(_SPACE):
+                    mounts.append(self._vocabulary.mounts[part])
             elif part in self._vocabulary.sizes:
                 physical.append(self._vocabulary.sizes[part])
             else:
                 head.append(self._word(part))
+        if given:
+            return self._decorate(
+                _SPACE.join(physical + mounts + [given]), size, class_number, None
+            )
         name = _SPACE.join(physical + mounts + head).strip()
         return self._decorate(name, size, class_number, grade)
 

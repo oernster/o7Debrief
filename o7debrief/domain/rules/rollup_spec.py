@@ -92,6 +92,10 @@ class MomentRule:
     # writes one event per tonne, so a mining session printed hundreds of
     # identical rows; such a rule says false and its section states the totals.
     in_timeline: bool = True
+    # Names the payload field that says two events were the same thing. The game
+    # writes a Scan each time a body is scanned, so one body could count twice;
+    # a rule naming BodyName here keeps only the earliest moment for each body.
+    once_per: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

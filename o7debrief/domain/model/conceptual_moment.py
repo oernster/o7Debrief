@@ -55,6 +55,10 @@ class ConceptualMoment:
     # Carried from the matching rule: False keeps the moment out of the
     # timeline while it still counts towards its domain's rollup.
     in_timeline: bool = True
+    # The value of the rule's ``once_per`` field on this moment (a body's name),
+    # or None when the rule names no such field or the event did not carry it.
+    # Moments of one kind sharing a key were the same thing happening again.
+    once_key: str | None = None
 
     def __post_init__(self) -> None:
         if not self.label:

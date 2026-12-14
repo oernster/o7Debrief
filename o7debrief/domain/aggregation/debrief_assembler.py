@@ -19,6 +19,7 @@ from o7debrief.domain.aggregation.carrier_distance import (
     star_positions,
 )
 from o7debrief.domain.aggregation.commodity_tally import refined_by_commodity
+from o7debrief.domain.aggregation.repeat_moments import first_of_each
 from o7debrief.domain.model.conceptual_moment import ConceptualMoment
 from o7debrief.domain.model.rank_delta import RankDelta
 from o7debrief.domain.model.rollups import (
@@ -344,7 +345,11 @@ def assemble(
     journal states at each end of the session, which is the only figure that is
     actually true: it captures rebuys, outfitting and every other outgoing the
     moment rules deliberately do not price.
+
+    A thing that happened more than once (a body scanned twice) is reduced to
+    its earliest moment first, so every count and the log agree.
     """
+    moments = first_of_each(moments)
     return SessionDebrief(
         commander=commander,
         window=window,

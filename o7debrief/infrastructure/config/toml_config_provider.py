@@ -76,6 +76,7 @@ _TEXT = "text"
 # only a rule that says false (one row per refined tonne) is kept out.
 _TIMELINE = "timeline"
 _IN_TIMELINE_BY_DEFAULT = True
+_ONCE_PER = "once_per"
 _SCHEMA_VERSION = "schema_version"
 _APP_NAME = "app_name"
 _LICENSE = "license"
@@ -254,6 +255,7 @@ def _build_rules(data: dict[str, Any]) -> tuple[MomentRule, ...]:
                 where_present=moment.get(_WHERE_PRESENT),
                 text_template=moment.get(_TEXT),
                 in_timeline=moment.get(_TIMELINE, _IN_TIMELINE_BY_DEFAULT),
+                once_per=moment.get(_ONCE_PER),
             )
         )
     return tuple(rules)

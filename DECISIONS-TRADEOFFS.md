@@ -420,18 +420,34 @@ rule in the configuration.
   floods the log can be taken out of it with one line of configuration.
 - **Costs:** the log no longer shows when each tonne was refined.
 
-### Module names decoded from the token
+### Module names: the game's name where given, else decoded
 
-The journal states no readable module name, so the English is decoded from
-the token's parts, with the vocabulary in configuration. A part with no entry
-is title-cased and kept.
+An engineering line states no readable module name, so the English is decoded
+from the token's parts, with the vocabulary in configuration. A part with no
+entry is title-cased and kept. An outfitting line does carry the game's name;
+the report uses it and decodes only the rating, size and mount it leaves out.
 
 - **Rather than:** printing the token; a product dictionary in code; dropping
-  parts the vocabulary does not know.
-- **Gains:** a module reads as a 5D Sensors rather than a code; a vocabulary
-  gap shows as an odd word rather than a missing one.
-- **Costs:** one entry per part, so a part that means different things on
-  different modules is left unmapped and reads plainly on both.
+  parts the vocabulary does not know; decoding even where the game names the
+  module; using the game's name alone.
+- **Gains:** a module reads as a 5D Sensors rather than a code; a variant reads
+  as the game names it (Retributor, Bi-Weave Shield); a 5A drive and a 5E one
+  stay apart, which the game's name alone ("FSD") would not.
+- **Costs:** the same module can read differently in an engineering row and an
+  outfitting row (5A Frame Shift Drive beside 5A FSD); a decode still needs one
+  vocabulary entry per part.
+
+### A body scanned twice is one body
+
+The game writes an event each time a body is scanned, so one body can be
+scanned on arrival and again in detail. Each body counts once and logs once,
+at its earliest scan, by a setting on the scan rule.
+
+- **Rather than:** counting scan events; counting bodies while the log still
+  showed every scan.
+- **Gains:** the count says how many bodies were scanned; the count and the log
+  agree.
+- **Costs:** a later, more detailed scan of the same body earns no row.
 
 ### Journal time, labelled UTC, dated only when needed
 

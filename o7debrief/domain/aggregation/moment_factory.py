@@ -134,6 +134,18 @@ def _spend_from(event: RawEvent, rule: MomentRule) -> Credits:
     return Credits.zero()
 
 
+def _once_key_from(event: RawEvent, rule: MomentRule) -> str | None:
+    """Read the value naming what this event was about, else None.
+
+    Only a non-empty string is a key: a missing or empty field cannot show that
+    two events concerned the same thing, so such a moment is never merged.
+    """
+    if rule.once_per is None:
+        return None
+    raw = event.get(rule.once_per)
+    return raw if isinstance(raw, str) and raw else None
+
+
 def _credits_from_array(event: RawEvent, rule: MomentRule) -> Credits:
     """Sum the rule's named item fields across its credit array, else zero.
 
@@ -290,6 +302,7 @@ def _moment_from(
         detail=event.fields + extra_detail,
         text_template=rule.text_template or _NO_TEMPLATE,
         in_timeline=rule.in_timeline,
+        once_key=_once_key_from(event, rule),
     )
 
 
