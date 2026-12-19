@@ -40,11 +40,11 @@ _BODY_MIN_HEIGHT_PX = 360
 _SPACING_PX = 8
 
 # Open source credits as discrete HTML list items, one per dependency o7Debrief
-# actually ships or builds with. Date ranges use an en-dash entity, not a dash
-# in the source.
+# actually ships or builds with. Date ranges are written "2001 to 2026": no
+# dash of any kind, in the source or on the screen.
 _CREDITS = (
     (
-        "<li><b>Python</b> - Copyright &copy; 2001&ndash;2026 Python Software "
+        "<li><b>Python</b> - Copyright &copy; 2001 to 2026 Python Software "
         "Foundation. Licensed under the PSF Licence.</li>"
     ),
     (
@@ -56,20 +56,33 @@ _CREDITS = (
         "BSD 3-Clause Licence.</li>"
     ),
     (
-        "<li><b>Nuitka</b> - Copyright &copy; Kay Hayen. Licensed under the "
-        "Apache Licence 2.0.</li>"
+        "<li><b>MarkupSafe</b> - Copyright &copy; 2010 Pallets. The escaping "
+        "Jinja2 is built on. Licensed under the BSD 3-Clause Licence.</li>"
     ),
     (
-        "<li><b>pytest</b> - Copyright &copy; 2004&ndash;2026 Holger Krekel and "
+        "<li><b>Nuitka</b> - Copyright &copy; Kay Hayen. Licensed under the "
+        "AGPL-3.0 with the Runtime Library Exception.</li>"
+    ),
+    (
+        "<li><b>Pillow</b> - Copyright &copy; Jeffrey A. Clark and "
+        "contributors. Builds the application icons. Licensed under the "
+        "MIT-CMU Licence.</li>"
+    ),
+    (
+        "<li><b>pytest</b> - Copyright &copy; 2004 to 2026 Holger Krekel and "
         "the pytest contributors. Licensed under the MIT Licence.</li>"
     ),
     (
-        "<li><b>black</b> - Copyright &copy; 2018&ndash;2026 &#321;ukasz Langa "
+        "<li><b>black</b> - Copyright &copy; 2018 to 2026 &#321;ukasz Langa "
         "and contributors. Licensed under the MIT Licence.</li>"
     ),
     (
-        "<li><b>flake8</b> - Copyright &copy; 2011&ndash;2026 Tarek Ziad&eacute; "
+        "<li><b>flake8</b> - Copyright &copy; 2011 to 2026 Tarek Ziad&eacute; "
         "and the flake8 contributors. Licensed under the MIT Licence.</li>"
+    ),
+    (
+        "<li><b>ruff</b> - Copyright &copy; 2022 Charles Marsh. Licensed under "
+        "the MIT Licence.</li>"
     ),
 )
 
