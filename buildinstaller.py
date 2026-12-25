@@ -50,6 +50,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 ENTRY_STEM = "main"  # buildexe.py compiles main.py, so the bundle is main.dist.
 APP_BUNDLE_DIR = PROJECT_ROOT / "dist" / f"{ENTRY_STEM}.dist"
 LICENSE_FILE = PROJECT_ROOT / "LICENSE"
+GPL_FILE = PROJECT_ROOT / "LICENSE-GPL-3.0.txt"
 ICON_FILE = PROJECT_ROOT / "assets" / "o7debrief.ico"
 VERSION_FILE = PROJECT_ROOT / "VERSION"
 
@@ -276,6 +277,8 @@ def build_installer() -> int:
     # directly without unpacking the payload first.
     if LICENSE_FILE.exists():
         nuitka_args.append(f"--include-data-file={LICENSE_FILE}=LICENSE")
+    # The LGPL builds on the GPL, so its text has to travel with it.
+    nuitka_args.append(f"--include-data-file={GPL_FILE}={GPL_FILE.name}")
 
     if VERSION_FILE.exists():
         nuitka_args.append(f"--include-data-file={VERSION_FILE}=VERSION")

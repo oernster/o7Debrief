@@ -46,12 +46,17 @@ PROSE_SUFFIXES = frozenset(
     {".py", ".md", ".toml", ".sh", ".html", ".css", ".txt", ".json"}
 )
 
-# This suite is the one file exempt from its own scan, because it necessarily
+# This suite is exempt from its own scan, because it necessarily
 # holds specimens of both breaches: the detector tests below are what prove the
 # rules are enforced, and they cannot demonstrate a breach without containing
 # one. Its own prose is held to the rules by review, as the LOC test's named
 # exemptions are.
 SELF = Path(__file__).name
+
+# The GNU GPL is quoted word for word: its licence forbids changing it, so its
+# commas are not ours to correct.
+QUOTED_LICENCE = "LICENSE-GPL-3.0.txt"
+EXEMPT_NAMES = frozenset({SELF, QUOTED_LICENCE})
 
 # Directories that hold dependencies, caches or build output rather than the
 # project's own prose. ``installer/payload`` is a staged copy of the app.
@@ -92,7 +97,7 @@ def _prose_files(root: Path):
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.suffix not in PROSE_SUFFIXES:
             continue
-        if SKIPPED_DIRECTORIES & set(path.parts) or path.name == SELF:
+        if SKIPPED_DIRECTORIES & set(path.parts) or path.name in EXEMPT_NAMES:
             continue
         yield path
 
@@ -188,6 +193,18 @@ def test_a_planted_breach_is_reported(tmp_path) -> None:
     assert em_dashes == ["dashed.md"]
     assert commas == ["planted.md: 2"]
     assert scanned == 3
+
+
+def test_only_the_quoted_licence_is_exempt_by_name(tmp_path) -> None:
+    """The licence text is let through; any other text file is still held."""
+    breach = "a, b, and c\n"
+    (tmp_path / QUOTED_LICENCE).write_text(breach, encoding="utf-8")
+    (tmp_path / "other.txt").write_text(breach, encoding="utf-8")
+
+    _em, commas, scanned = _reported(tmp_path)
+
+    assert commas == ["other.txt: 1"]
+    assert scanned == 1
 
 
 def test_a_skipped_directory_is_not_scanned(tmp_path) -> None:

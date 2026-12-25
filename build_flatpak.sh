@@ -7,7 +7,7 @@
 # the sandbox from those local wheels with --no-index, so the build is offline.
 #
 # Usage:
-#   ./build_flatpak.sh             - build, install locally, AND produce o7debrief.flatpak
+#   ./build_flatpak.sh             - build, install locally AND produce o7debrief.flatpak
 #   ./build_flatpak.sh --no-bundle - build + install only (skip the distributable bundle)
 
 set -euo pipefail
@@ -332,6 +332,7 @@ modules:
       - install -Dm644 packaging/${APP_ID}.desktop /app/share/applications/${APP_ID}.desktop
       - install -Dm644 packaging/${APP_ID}.metainfo.xml /app/share/metainfo/${APP_ID}.metainfo.xml
       - install -Dm644 LICENSE /app/share/licenses/${APP_ID}/LICENSE
+      - install -Dm644 LICENSE-GPL-3.0.txt /app/share/licenses/${APP_ID}/LICENSE-GPL-3.0.txt
     sources:
       - type: file
         path: main.py
@@ -339,6 +340,8 @@ modules:
         path: VERSION
       - type: file
         path: LICENSE
+      - type: file
+        path: LICENSE-GPL-3.0.txt
       - type: dir
         path: o7debrief
         dest: o7debrief

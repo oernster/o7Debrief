@@ -48,6 +48,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 ENTRY_SCRIPT = PROJECT_ROOT / "main.py"
 ICON_FILE = PROJECT_ROOT / "assets" / "o7debrief.ico"
 VERSION_FILE = PROJECT_ROOT / "VERSION"
+GPL_FILE = PROJECT_ROOT / "LICENSE-GPL-3.0.txt"
 CONFIG_DIR = PROJECT_ROOT / "config"
 ASSETS_DIR = PROJECT_ROOT / "assets"
 OUTPUT_DIR = PROJECT_ROOT / "dist"
@@ -219,6 +220,8 @@ def build_exe() -> int:
     if license_file.exists():
         nuitka_args.append(f"--include-data-file={license_file}=LICENSE")
         print(f"[buildexe] Bundling data file: {license_file} -> LICENSE")
+    # The LGPL builds on the GPL, so its text has to travel with it.
+    nuitka_args.append(f"--include-data-file={GPL_FILE}={GPL_FILE.name}")
 
     nuitka_args.append(str(ENTRY_SCRIPT))
 

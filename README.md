@@ -135,6 +135,6 @@ o7 Debrief is free and stays free. There is no paid tier, no licence key and no 
 
 ## Licence
 
-o7 Debrief is released under the GNU Lesser General Public License v3.0 (LGPL-3.0). See [LICENSE](LICENSE) for the full text.
+o7 Debrief is released under the GNU Lesser General Public License v3.0 (LGPL-3.0). See [LICENSE](LICENSE) for the full text and [LICENSE-GPL-3.0.txt](LICENSE-GPL-3.0.txt) for the GNU GPL v3.0 it builds on.
 
 Elite Dangerous is a trademark of Frontier Developments plc. o7 Debrief is an unofficial, fan-made tool and is not affiliated with Frontier Developments.
